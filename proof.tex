@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\hypersetup{pdftitle={A counterexample to the facet-connectivity conjecture for subcubes},pdfauthor={Chenyang Li}}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries A counterexample to the facet-connectivity\\[3pt]
+conjecture for subcubes}
+\par\medskip
+Contributed by Chenyang Li
+\end{center}
+
+\textbf{Abstract.} We refute the common-facet connectivity conjecture in MathOverflow question 285963. Deleting fifteen vertices from the eight-dimensional cube leaves no component of intact four-dimensional faces containing a face in every direction, when adjacency requires a shared three-dimensional face. The proof separates two directions by an invariant of the fixed bits. The main statement was also independently replayed in Lean.
+
+A coordinate $k$-face of $Q_n=\{0,1\}^n$ has $k$ free coordinates; their set is its orientation. A face is intact if it avoids the deleted vertices. Two distinct intact $k$-faces are adjacent if they share an entire $(k-1)$-facet. Conjecture~2 in~\cite{mo} asks whether deleting fewer than $2^{n-k}$ vertices always leaves a component of such faces realizing every orientation.
+
+\textbf{Proposition.} For $n=8$ and $k=4$ the answer is negative, even with only $15<2^{8-4}$ deleted vertices.
+
+\begin{proof}
+Write the vertices as pairs $(u,v)$ of four-bit strings. Let $|u|$ denote Hamming weight and $\bar u$ bitwise complement. Define
+\[
+  g(u)=\begin{cases}
+  u & \text{if } |u|=2,\\
+  \bar u & \text{if } |u|\ne2,
+  \end{cases}
+  \qquad
+  S=\{(u,g(u)):u\ne1111\}.
+\]
+The set $S$ has size fifteen, and $g$ is an involution of the four-cube.
+
+Each four-face fixes four bits. We show that every face fixing two ones and two zeros meets $S$. Pair each left bit $u_i$ with the corresponding right bit $v_i$.
+
+If no pair is prescribed opposite values, the prescriptions are consistent with $v=u$. At most two indices of $u$ are forced to one and at most two to zero, so complete $u$ to weight two. This gives a point of $S$ in the face.
+
+Otherwise one pair uses up a one and a zero. No pair can be prescribed equal values, since only one of each remains. The prescriptions are therefore consistent with $v=\bar u$. They involve at most three indices, leaving a free bit of $u$ with which to make its weight odd. Again we obtain a point of $S$.
+
+Consequently the number $h$ of fixed ones on an intact four-face is never two. Adjacent four-faces have three fixed coordinates in common, with identical values, so $h$ changes by at most one. Thus no facet path can join $h\le1$ to $h\ge3$.
+
+The only intact four-face with the right coordinates free fixes $u=1111$, so $h=4$. The only intact four-face with the left coordinates free fixes $v=0000$, so $h=0$, because $g$ is a bijection and $g(1111)=0000$. No component can realize both orientations.
+\end{proof}
+
+\textbf{Remark.} The six diagonal pairs of weight two and the eight complementary pairs of odd left weight form a Steiner quadruple system on the eight positions, viewed as supports. A triple containing a full coordinate pair extends uniquely to a union of two pairs; a triple meeting three pairs extends uniquely to a transversal with odd left weight. The fifteenth deletion breaks the symmetry between the two pure orientations. This counterexample does not address the weaker, ordinary vertex-connectivity assertion of Conjecture~1.
+
+\textbf{Contributions.} Chenyang Li initiated and directed the project and requested formal verification. OpenAI ChatGPT and its research agents found the counterexample and developed the proof, Lean formalization, and manuscript. Independent AI-assisted workflows replayed the formalization in Lean 4.35.0. This is machine verification, not independent human review. No priority is claimed.
+
+\textbf{Reproducibility.} The Lean theorem \texttt{FacetCounterexample.not\_general} states the negation of the general conjecture. The formalization uses the standard Lean kernel, and the companion Python script independently checks the two components by enumerating the surviving faces and their shared facets.
+
+\begin{thebibliography}{1}
+\bibitem{mo}
+karpasi, \emph{Two possible generalizations of a theorem of Kotlov about the Hamming Cube}, MathOverflow, 13 November 2017, \href{https://mathoverflow.net/questions/285963}{question 285963}.
+\end{thebibliography}
+\end{document}
+
